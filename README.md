@@ -1,5 +1,89 @@
-# Journal figure package
+# Richet Khola Penstock Miter-Bend FEA
 
-Eight figures (six principal results figures and two supplementary figures), each in editable vector SVG and 600 dpi PNG. The figure captions are in Figure_Captions.md. Six machine-readable numerical tables are in tables/. The exact source CSVs used or retained for audit are in data/. build_figures.py regenerates all plots and derived tables (Python with matplotlib, pandas and numpy).
+**Analytical and computational investigation of hoop-stress amplification in steel hydropower penstock miter bends, Richet Khola, Nepal.**
 
-No simulation was executed in building this package. Original uploaded numerical values are retained in data/. Table01 adds a calculated percentage amplification column; Table02 and Table04 derive error statistics and pressure differences; Table03 combines actual-pressure results from separate refinement files. The primary 24 simulations use scaled bore pressure; the selected advanced refinement cases use actual 2.6 MPa pressure. Distinguish recovered mid-wall stresses from through-thickness membrane stresses. Mesh independence, actual steel grade and independent experimental validation remain unresolved. Figures are formatted for manuscript use but journal-specific final file format and numbering must be checked before submission. The geometry/mesh illustration is deliberately excluded because no verified mesh export was prepared in this task.
+Research software and numerical evidence | proposed release v1.0.0 | preliminary, not independently validated.
+
+## Scope
+
+| Parameter | Value |
+| --- | --- |
+| Internal diameter | 1,000 mm |
+| Wall thickness | 6, 10, 12 mm |
+| Deflection angle (total) | 2, 4.46, 6, 8, 9.84, 12, 15, 19 degrees |
+| Reference pressure | 2.6 MPa |
+| Primary study | 24 matched bare-pipe cases |
+| Solver | Python / scikit-fem, linear-elastic 3D solids |
+
+The primary fine-mesh simulations use shell-equivalent scaled bore pressure and closed-end axial thrust. Selected refinement and loading studies use actual bore pressure. These are different loading conventions. The 48-row historical analytical input is not a set of 48 validated FE simulations. The reference pressure and geometry are study inputs, not certified site conditions.
+
+## Evidence at a glance
+
+| Numerical comparison | Original coefficient (rounded 0.643) | Alternative 0.70 |
+| --- | ---: | ---: |
+| Intrados MAPE | 1.149% | 3.285% |
+| Intrados underpredictions | 8/24 | 2/24 |
+| Peak hoop MAPE | 0.942% | 1.522% |
+| Peak hoop underpredictions | 24/24 | 2/24 |
+
+These values were independently recalculated from the archived comparison CSV during repository preparation, not from a new FE run. Neither coefficient is universally conservative. Peak recovered mid-wall stress, exact intrados stress and membrane stress are distinct quantities.
+
+![Parametric stress and amplification](figures/Fig01_Parametric_Stress.png)
+
+## Repository map
+
+| Path | Purpose |
+| --- | --- |
+| [Research_Workflow.ipynb](Research_Workflow.ipynb) | Clean entry point for data checks and optional reruns |
+| [run_primary_study.py](run_primary_study.py) | Standalone 24-case workflow adapted from the original notebook |
+| [verify_archive.py](verify_archive.py) | Check primary case coverage, numerical consistency and error statistics |
+| [original_model_source/](original_model_source/) | Preserved solver and legacy companion scripts; the contact-study scripts have a broader scope than this release |
+| [Research_Journal_pipe_and_bends.ipynb](Research_Journal_pipe_and_bends.ipynb) | Original exploratory Colab record, with historical/out-of-scope experiments and saved outputs; not a clean Run All workflow |
+| [data/](data/) | Original CSV numerical results |
+| [figures/](figures/) and [tables/](tables/) | Eight figure sets (PNG/SVG) and six derived tables |
+| [build_figures.py](build_figures.py) | Rebuilds plots and derived tables from archived CSVs |
+| [Figure_Captions.md](Figure_Captions.md) | Provisional scientific captions |
+| [README_Research_Audit.md](README_Research_Audit.md) and [audit/](audit/) | Historical consolidation notes and integrity inventory |
+| [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) | Outstanding publication decisions |
+
+## Run locally
+
+From the repository root, with Python 3:
+
+```bash
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+# macOS/Linux: source .venv/bin/activate
+python -m pip install -r requirements.txt
+python verify_archive.py
+```
+
+To rebuild the figures and derived tables from the archived data (updates files in figures/ and tables/):
+
+```bash
+python build_figures.py
+```
+
+To rerun the 24 primary numerical cases and compare against the archive:
+
+```bash
+python run_primary_study.py
+python verify_archive.py --rerun-dir generated
+```
+
+The standalone driver writes to a new generated/ directory, not the archived data/. A full solve can require substantial RAM and compute time. The numerical comparison is a regression check against archived results, not an independent physical validation. The original source documents scikit-fem 12.0.2; other package versions remain unpinned until a verified execution environment is recorded. These new entry points have not yet been executed in a fresh environment.
+
+## Scientific limitations
+
+- Mesh sensitivity is investigated; full convergence has not been established. At 6 mm and 19 degrees with actual pressure and thrust, axial-to-thickness refinement changes peak hoop stress from 453.221 to 441.708 MPa, and intrados stress from 449.389 to 433.166 MPa.
+- Local stress recovery, traction discrepancies and the idealized sharp-joint geometry limit interpretation.
+- The no-thrust case retains guide restraints and is a boundary-condition diagnostic, not a verified open-ended installation.
+- Material grade, yield strength, operating pressures and installed geometry require project-record confirmation. Linear-elastic outputs cannot establish post-yield behaviour, allowable stress compliance or structural safety.
+- No independently validated ANSYS or CalculiX results are included in the primary study. ANSYS work is reserved for a later release.
+- Not peer reviewed; not a design approval or substitute for qualified engineering assessment.
+
+## Contributors and citation
+
+Ashish Gautam and Sandesh Acharya are the research contributors; creator order, release attribution and publication permissions are to be confirmed by both authors before archiving. See [CITATION.cff](CITATION.cff) for proposed software citation metadata. A DOI will be added only after Zenodo registration. AI tools assisted code development, numerical analysis and documentation; the original source also contains its own AI provenance statement. Authors remain responsible for verification.
+
+No new license is granted by this preparation branch. Confirm rights and select suitable software/data licenses before public archival release.

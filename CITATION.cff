@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this research software, please cite the archived release when available."
+title: "Richet Khola Penstock Miter-Bend FEA"
+type: software
+authors:
+  - family-names: Gautam
+    given-names: Ashish
+  - family-names: Acharya
+    given-names: Sandesh
+version: "1.0.0"
+repository-code: "https://github.com/gautamashish799-arch/Richet-Khola-Penstock-Miter-Bend-FEA"
+abstract: "Preliminary analytical and computational investigation of hoop stress amplification in bare steel hydropower penstock miter bends, including 24 matched linear-elastic finite element cases and sensitivity studies."
+keywords:
+  - hydropower
+  - penstock
+  - miter bend
+  - finite element analysis
+  - scikit-fem

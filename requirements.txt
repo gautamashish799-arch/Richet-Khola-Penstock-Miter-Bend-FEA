@@ -1,0 +1,7 @@
+# scikit-fem version documented in original model source; other versions pending clean run.
+scikit-fem==12.0.2
+numpy
+scipy
+pandas
+matplotlib
+jupyter
