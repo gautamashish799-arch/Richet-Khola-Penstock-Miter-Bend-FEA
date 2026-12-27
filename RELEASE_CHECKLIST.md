@@ -15,7 +15,8 @@
 - [ ] Confirm project data, source code and figures may be redistributed; choose code and data licenses with rights holders. Do not infer consent from public visibility.
 - [ ] Execute the clean workflow in a fresh environment. Record Python and all package versions; pin verified dependency versions. Run the full primary solver if claiming rerun reproducibility.
 - [ ] Check remaining sensitivity workflows against the exploratory notebook; these are preserved, not all converted to standalone rerun scripts.
-- [ ] Review figure/table regeneration and inspect output differences.
+- [x] Run the archive verifier and figure generator; six regenerated tables match archived numerical values (see TEST_REPORT.md).
+- [ ] Visually audit regenerated figures and execute the clean notebook.
 - [ ] Review the historical SHA-256 manifest: it references the earlier consolidated package, including original_uploads/ which is not present here. Do not describe it as a verified manifest of the current repository.
 - [ ] Confirm Zenodo metadata and license, connect this repository (not the previous optimisation repository), and create release v1.0.0 only after approval.
 - [ ] Record the issued version DOI in future documentation.
