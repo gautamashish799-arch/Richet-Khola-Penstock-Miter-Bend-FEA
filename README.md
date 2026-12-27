@@ -71,7 +71,7 @@ python run_primary_study.py
 python verify_archive.py --rerun-dir generated
 ```
 
-The standalone driver writes to a new generated/ directory, not the archived data/. A full solve can require substantial RAM and compute time. The numerical comparison is a regression check against archived results, not an independent physical validation. The original source documents scikit-fem 12.0.2; other package versions remain unpinned until a verified execution environment is recorded. These new entry points have not yet been executed in a fresh environment.
+The standalone driver writes to a new generated/ directory, not the archived data/. A full solve can require substantial RAM and compute time. The numerical comparison is a regression check against archived results, not an independent physical validation. The original source documents scikit-fem 12.0.2; other package versions remain unpinned until a verified execution environment is recorded. The archive verifier and figure generator were executed successfully, and all six regenerated tables matched the archived tables numerically. See [TEST_REPORT.md](TEST_REPORT.md). The standalone FE solver and clean notebook have not yet been executed in a fresh environment.
 
 ## Scientific limitations
 
