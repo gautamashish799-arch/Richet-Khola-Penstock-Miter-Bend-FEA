@@ -1,0 +1,3 @@
+Thickness (mm),Angle (deg),Mesh,Axial thrust,DOF,Intrados (MPa),Peak Hoop (MPa),Peak Location (mm),Peak Angle (deg),Von Mises (MPa)
+6,19,axial_refined,1.0,61005,449.38893194251136,453.22055594053796,0.0,3.7499999999999996,396.0677989589267
+6,19,axial_refined,0.0,61005,289.7133321790267,727.9900799369859,75.12419455376873,82.5,843.8071894036061

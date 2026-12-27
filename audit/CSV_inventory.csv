@@ -1,0 +1,16 @@
+file,rows,columns,missing_cells,duplicate_rows
+data/FEA_24_Cases.csv,24,9,0,0
+data/Analytical_FEA_Comparison.csv,24,18,0,0
+data/Mesh_Sensitivity.csv,12,7,0,0
+data/Loading_Sensitivity.csv,12,10,0,0
+data/Axial_Refinement.csv,2,10,0,0
+data/Thickness_Refinement.csv,2,10,0,0
+data/Advanced_Mesh_Study.csv,4,10,0,0
+data/Reaction_Force_Analysis.csv,2,11,0,0
+data/Length_Sensitivity.csv,4,11,0,0
+data/Stress_Linearisation.csv,3,5,0,0
+data/Through_Thickness_Stress.csv,7,6,0,0
+data/Surface_Traction_Check.csv,4,6,0,0
+data/Traction_Error_Distribution.csv,14,6,0,0
+data/Offset_Stress_Linearisation.csv,21,6,0,0
+data/Parametric_48_Cases_original.csv,48,9,0,0
