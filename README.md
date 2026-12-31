@@ -4,6 +4,16 @@
 
 Research software and numerical evidence | proposed release v1.0.0 | preliminary, not independently validated.
 
+## Manuscript development update — January 2027
+
+**Stress at Small-Angle Miter Bends in a Steel Penstock: Finite-Element Case Study from Nepal**
+
+Ashish Gautam (first and corresponding author) and Sandesh Acharya (co-author). Manuscript in preparation for submission; not peer reviewed, accepted or published.
+
+The current manuscript extends the earlier Python archive through comparisons of analytical stress calculations, ANSYS Mechanical, CalculiX and scikit-fem, including axial end thrust, miter geometry, mesh sensitivity, anchor-block interaction and plastic limit pressure. Ashish leads the analytical and computational investigation and manuscript development; Sandesh performs ANSYS simulations and reviews calculations.
+
+The numerical evidence and files described below refer to the existing 24-case archive, not the complete expanded manuscript. The expanded simulations have not been independently reproduced in this repository. The full manuscript, additional data and solver files are not released by this status update; author review and release permissions remain applicable. No DOI has been assigned to this manuscript or its expanded dataset.
+
 ## Scope
 
 | Parameter | Value |
