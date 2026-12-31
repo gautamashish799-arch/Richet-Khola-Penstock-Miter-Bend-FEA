@@ -14,6 +14,24 @@ The current manuscript extends the earlier Python archive through comparisons of
 
 The numerical evidence and files described below refer to the existing 24-case archive, not the complete expanded manuscript. The expanded simulations have not been independently reproduced in this repository. The full manuscript, additional data and solver files are not released by this status update; author review and release permissions remain applicable. No DOI has been assigned to this manuscript or its expanded dataset.
 
+## ANSYS screenshot evidence — December 2026
+
+Selected ANSYS Mechanical 2024 R1 screenshots supplied by co-author Sandesh Acharya on 28–31 December 2026 document shell-model stress outputs and steel–concrete contact modelling. Values below are transcribed from screenshots, not independently reproduced solver results.
+
+| Case and stress output | Minimum (MPa) | Maximum (MPa) | Average (MPa) |
+| --- | ---: | ---: | ---: |
+| 6 mm, 19° parametric bend — mid-surface hoop | 6.3201 | 440.10 | 217.77 |
+| 6 mm, 19° parametric bend — mid-surface axial | 98.868 | 128.55 | 107.82 |
+| Site Bend 19 — mid-surface axial | 34.760 | 36.407 | 35.500 |
+| Site Bend 19 — bottom-surface axial | 0.023748 | 69.467 | 35.023 |
+| Site Bend 19 — shell result labelled mid-surface radial | -0.42914 | 0.066085 | 0.0073907 |
+
+The 6 mm, 19° case is a parametric benchmark, distinct from site Bend 19 (9.84°, 18 mm as specified in the manuscript). The reported maximum hoop stress in this benchmark is 440.1 MPa in ANSYS, compared with manuscript-reported 447 MPa (scikit-fem) and 448 MPa (CalculiX). The difference relative to CalculiX is 1.76%; equivalent loading and stress definitions must be checked. This elastic hoop stress exceeds the stated 250 MPa yield strength and is not evidence of safe operation.
+
+Additional screenshots show 25 mm pipe-face sizing, 4 mm local miter-face sizing, a bare-bend mesh with 127,037 nodes and 127,572 elements, and a separate anchor-block mesh with 426,153 nodes and 278,084 elements. A site Bend 19 mesh shows 89,152 nodes. The screenshots alone do not establish case-to-mesh correspondence or mesh convergence. The contact model shows overconstrained regions; geometry-update scoping and solver warnings require review. Shell radial stress is not equivalent to through-thickness solid stress. An image showing 8% solver progress does not establish completion.
+
+The original screenshots remain with the research team; this update records their observed outputs without releasing source images or solver project files. These are preliminary manuscript-supporting observations, not a new validated archive or design approval.
+
 ## Scope
 
 | Parameter | Value |
